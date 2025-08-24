@@ -1,0 +1,196 @@
+/* Premium Color Palette (Dark Theme) */
+:root {
+  --background-dark: #121212;
+  --card-background-dark: #1a1a1a;
+  --text-light: #e0e0e0;
+  --text-medium-light: #b3b3b3;
+  --primary-accent: #6c84ff; /* A vibrant, modern blue */
+  --primary-accent-hover: #5a6fe0;
+  --border-color: #333333;
+  --font-family: 'Inter', sans-serif;
+}
+
+/* Base Navigation Bar Styles */
+.navbar {
+  background-color: var(--card-background-dark);
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: var(--font-family);
+}
+
+/* Logo and Brand Name */
+.navbar-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.navbar-logo-img {
+  height: 40px;
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.navbar-logo-container:hover .navbar-logo-img {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.navbar-logo-name {
+  color: var(--text-light);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation Links */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navbar-links a {
+  color: var(--text-medium-light);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: var(--primary-accent);
+  transition: all 0.3s ease-in-out;
+}
+
+.navbar-links a:hover {
+  color: var(--text-light);
+}
+
+.navbar-links a:hover::after,
+.navbar-links a.active::after {
+  width: 100%;
+  left: 0;
+}
+
+.navbar-links a.active {
+  color: var(--primary-accent);
+}
+
+/* User Menu */
+.navbar-user-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: 2rem;
+}
+
+.navbar-user-name {
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.navbar-logout-btn {
+  background-color: transparent;
+  color: var(--primary-accent);
+  border: 2px solid var(--primary-accent);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar-logout-btn:hover {
+  background-color: var(--primary-accent);
+  color: white;
+}
+
+/* Hamburger Menu Icon */
+.navbar-hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.navbar-hamburger span {
+  height: 3px;
+  width: 25px;
+  background: var(--text-light);
+  border-radius: 2px;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hamburger animation */
+.navbar-hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.navbar-hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.navbar-hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background-color: var(--card-background-dark);
+    width: 100%;
+    padding: 1rem 0;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .navbar-links.open {
+    display: flex;
+  }
+  
+  .navbar-links a {
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+  }
+  
+  .navbar-user-menu {
+    margin-left: 0;
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .navbar-hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+}

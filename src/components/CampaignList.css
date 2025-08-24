@@ -1,0 +1,172 @@
+/* Premium Color Palette (Dark Theme) - Reused for consistency */
+:root {
+  --background-dark: #121212;
+  --card-background-dark: #1e1e1e;
+  --text-light: #e0e0e0;
+  --text-medium-light: #b3b3b3;
+  --primary-accent: #6c84ff; /* A vibrant, modern blue */
+  --primary-accent-hover: #5a6fe0;
+  --success-green: #4caf50;
+  --warning-yellow: #ffeb3b;
+  --danger-red: #ef5350;
+  --border-color: #333333;
+}
+
+body {
+  background-color: var(--background-dark);
+  color: var(--text-light);
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.campaign-list-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+  align-items: center;
+}
+
+.filters label {
+  font-weight: 600;
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+.filters select {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-background-dark);
+  color: var(--text-light);
+  font-size: 1rem;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filters select:hover {
+  border-color: var(--primary-accent);
+}
+
+.filters select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(108, 132, 255, 0.25);
+}
+
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.campaign-card {
+  background: var(--card-background-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.campaign-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.campaign-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  color: var(--primary-accent);
+  font-weight: 700;
+}
+
+.campaign-card p {
+  margin: 8px 0;
+  font-size: 1rem;
+  color: var(--text-medium-light);
+  line-height: 1.4;
+  flex-grow: 1; /* Pushes content to the top */
+}
+
+/* ✅ New Progress Bar Styling */
+.progress-container {
+  background-color: var(--border-color);
+  border-radius: 5px;
+  height: 8px;
+  margin: 15px 0 10px 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background-color: var(--success-green);
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.8s ease-in-out;
+}
+
+.progress-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.current-amount {
+  color: var(--success-green);
+  font-weight: 700;
+}
+
+.goal-amount {
+  color: var(--text-medium-light);
+}
+
+.campaign-card .status {
+  margin-top: 15px;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  align-self: flex-start; /* Ensures the status badge is aligned to the left */
+}
+
+.status.ACTIVE {
+  background-color: var(--success-green);
+}
+
+.status.COMPLETED {
+  background-color: var(--primary-accent);
+}
+
+.status.EXPIRED {
+  background-color: var(--danger-red);
+}
+
+.no-campaigns,
+.error,
+.loading {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-top: 60px;
+  color: var(--text-medium-light);
+}
+
+.no-campaigns {
+  padding: 40px;
+  background: var(--card-background-dark);
+  border-radius: 12px;
+  border: 1px dashed var(--border-color);
+  margin-top: 40px;
+}

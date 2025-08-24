@@ -1,0 +1,174 @@
+/* Custom properties for a cohesive color palette */
+:root {
+  --background-dark: #0a0a0a; /* Slightly darker background for deeper contrast */
+  --card-background-dark: #1a1a1a; /* Darker cards */
+  --text-light: #f0f0f0;
+  --text-medium-light: #b0b0b0;
+  --primary-accent: #6c84ff;
+  --primary-accent-hover: #5a6fe0;
+  --success-green: #4caf50;
+  --warning-yellow: #ffeb3b;
+  --danger-red: #ef5350;
+  --border-color: #333333;
+}
+
+body {
+  background-color: var(--background-dark);
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+.home-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align content to start to prevent extreme vertical centering issues on smaller content */
+  min-height: calc(100vh - 80px); /* Adjust height to fill the screen minus nav bar height */
+  text-align: center;
+  padding: 40px 20px; /* More padding */
+  box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+.home-content {
+  max-width: 900px;
+  padding: 50px; /* More padding */
+  background-color: var(--card-background-dark);
+  border-radius: 18px; /* Slightly more rounded */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5); /* Stronger shadow for premium feel */
+  animation: fadeIn 1s ease-in-out;
+  border: 1px solid var(--border-color); /* Subtle border */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home-tagline {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-medium-light);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.home-title {
+  font-size: 3.8rem; /* Larger title */
+  font-weight: 900; /* Bolder */
+  color: var(--primary-accent);
+  margin-bottom: 25px;
+  letter-spacing: -2px; /* Tighter letter spacing for impact */
+  line-height: 1.2;
+  text-shadow: 0 0 10px rgba(108, 132, 255, 0.3); /* Subtle text shadow */
+}
+
+.home-description {
+  font-size: 1.15rem; /* Slightly larger description */
+  color: var(--text-medium-light);
+  margin-bottom: 40px; /* More spacing */
+}
+
+.home-button {
+  padding: 18px 35px; /* Larger buttons */
+  font-size: 1.2rem; /* Larger font */
+  font-weight: 700;
+  color: var(--text-light);
+  background-color: var(--primary-accent);
+  border: none;
+  border-radius: 10px; /* More rounded */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.home-button:hover {
+  background-color: var(--primary-accent-hover);
+  transform: translateY(-3px); /* More pronounced lift */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* How It Works Section */
+.how-it-works-section {
+  margin-top: 60px; /* Increased top margin */
+  padding-top: 40px;
+  border-top: 1px solid var(--border-color); /* Separator line */
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-light);
+  margin-bottom: 40px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px; /* Increased gap */
+}
+
+.step-item {
+  background-color: var(--background-dark); /* Slightly darker than card background */
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.step-icon {
+  font-size: 3rem; /* Larger icon */
+  margin-bottom: 15px;
+  color: var(--primary-accent); /* Icon color */
+}
+
+.step-item h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.step-item p {
+  font-size: 1rem;
+  color: var(--text-medium-light);
+}
+
+/* Bottom CTA Section */
+.home-cta-bottom {
+  margin-top: 60px;
+  padding: 40px;
+  background-color: var(--background-dark);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.home-cta-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary-accent);
+  margin-bottom: 15px;
+}
+
+.home-cta-description {
+  font-size: 1.1rem;
+  color: var(--text-medium-light);
+  margin-bottom: 30px;
+}
+
+.secondary-button {
+  background-color: var(--success-green); /* Different color for the secondary button */
+}
+
+.secondary-button:hover {
+  background-color: #3b8e40; /* Darker green on hover */
+}

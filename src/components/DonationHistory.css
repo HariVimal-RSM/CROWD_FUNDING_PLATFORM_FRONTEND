@@ -1,0 +1,438 @@
+/* Global Reset and Body Styling (Ensure consistency with other components) */
+html {
+    box-sizing: border-box;
+    font-size: 16px; /* Base font size for rem units */
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    color: #374151; /* Default text color */
+}
+
+/* Variables (for easier theme management) */
+:root {
+  --primary-accent: #667eea;
+  --secondary-accent: #764ba2;
+  --success-green: #22c55e;
+  --error-red: #ef4444;
+  --text-dark: #2d3748;
+  --text-light: #374151;
+  --text-medium-light: #6b7280;
+  --card-background: rgba(255, 255, 255, 0.9);
+  --border-color: rgba(255, 255, 255, 0.7);
+  --shadow-color-light: rgba(0, 0, 0, 0.08); /* Further reduced */
+  --shadow-color-medium: rgba(0, 0, 0, 0.15); /* Further reduced */
+  --shadow-color-strong: rgba(0, 0, 0, 0.25); /* Further reduced */
+  --blur-amount: 20px; /* Slightly less blur */
+  --border-radius-lg: 18px; /* Further reduced */
+  --border-radius-md: 12px; /* Further reduced */
+  --border-radius-sm: 8px; /* Further reduced */
+}
+
+/* Main Donation History Container */
+.donation-history-container {
+  width: 95%; /* Fluid width */
+  max-width: 700px; /* Significantly reduced max-width */
+  margin: 1.5rem auto; /* Adjusted margin for vertical centering */
+  padding: 2rem 1rem; /* Reduced padding */
+  background: var(--card-background); /* Using variable */
+  backdrop-filter: blur(var(--blur-amount)); /* Using variable */
+  border-radius: var(--border-radius-lg); /* Using variable */
+  box-shadow:
+    0 15px 30px var(--shadow-color-medium), /* Softer shadow */
+    0 0 0 1px var(--border-color), /* Crisper border */
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transform: translateY(10px) scale(0.97); /* Smaller entry animation effect */
+  opacity: 0;
+  animation: fadeInSlideUp 0.6s ease-out forwards; /* Faster animation */
+}
+
+/* Background gradients for visual interest */
+.donation-history-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 15% 75%, rgba(120, 119, 198, 0.15) 0%, transparent 60%), /* Less opaque */
+        radial-gradient(circle at 85% 25%, rgba(255, 119, 198, 0.15) 0%, transparent 60%), /* Less opaque */
+        radial-gradient(circle at 50% 50%, rgba(120, 219, 226, 0.1) 0%, transparent 70%); /* Less opaque and spread */
+    pointer-events: none;
+    z-index: -1;
+}
+
+.page-title {
+  font-size: 2rem; /* Smaller title */
+  font-weight: 800; /* Bolder */
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 1.5rem; /* Reduced margin */
+  background: linear-gradient(135deg, var(--primary-accent) 0%, var(--secondary-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.03rem; /* Slightly less tight spacing */
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.03); /* Subtle shadow */
+}
+
+.page-title::before {
+    content: "📜 "; /* Scroll emoji for history */
+    margin-right: 0.5rem;
+}
+
+.page-title::after {
+    content: " ✨"; /* Sparkle emoji */
+    margin-left: 0.5rem;
+}
+
+.donations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* Further reduced gap between items */
+}
+
+.donation-item {
+  background: rgba(255, 255, 255, 0.85); /* Slightly less opaque card background */
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md); /* Consistent rounded corners */
+  padding: 1.2rem; /* Further reduced padding */
+  box-shadow: 0px 6px 15px var(--shadow-color-light); /* Softer shadow */
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; /* Faster transitions */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem; /* Further reduced gap within the card */
+  position: relative;
+  overflow: hidden; /* For inner glow effect */
+}
+
+.donation-item::before { /* Inner gradient overlay on hover */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(102, 126, 234, 0.04), rgba(118, 75, 162, 0.04)); /* Even less visible */
+    opacity: 0;
+    transition: opacity 0.15s ease; /* Faster transition */
+    z-index: 0; /* Ensure it's behind content */
+}
+
+.donation-item:hover::before {
+    opacity: 1;
+}
+
+.donation-item:hover {
+  transform: translateY(-3px); /* Less pronounced lift */
+  box-shadow: 0px 8px 20px var(--shadow-color-medium); /* Softer stronger shadow on hover */
+}
+
+.donation-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Further reduced gap for donor info, campaign info, etc. */
+}
+
+.donor-info {
+  font-size: 1rem; /* Smaller font */
+  font-weight: 600; /* Bolder */
+  color: var(--text-dark);
+}
+
+.donor-info::before {
+    content: "👤 "; /* Person emoji for donor */
+    margin-right: 0.2rem;
+}
+
+.donor-name {
+  font-weight: 800; /* Even bolder */
+  color: var(--primary-accent); /* Highlight with primary color */
+}
+
+.donation-amount {
+  font-weight: 900; /* Blacker font weight */
+  color: var(--success-green); /* Bright success green */
+  margin-left: 0.3rem; /* Slightly less margin */
+  font-size: 1.1rem; /* Smaller amount */
+  text-shadow: 0.3px 0.3px 0.5px rgba(0, 0, 0, 0.03); /* Subtle text shadow */
+}
+
+.donation-amount::before {
+    content: "$"; /* Explicit dollar sign */
+}
+
+.donation-amount::after {
+    content: " ✨"; /* Sparkle emoji after amount */
+}
+
+.campaign-info {
+  font-size: 0.9rem; /* Smaller */
+  color: var(--text-medium-light);
+}
+
+.campaign-info::before {
+    content: "➡️ "; /* Arrow emoji */
+    margin-right: 0.2rem;
+}
+
+.campaign-title {
+  font-style: normal; /* Remove italic */
+  font-weight: 700; /* Bolder */
+  color: var(--text-light); /* Darker text for title */
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.donation-message {
+  font-style: italic;
+  color: var(--text-medium-light);
+  border-left: 1px solid var(--primary-accent); /* Thinner border */
+  padding-left: 0.6rem; /* Reduced padding */
+  margin-left: 0.3rem; /* Reduced margin */
+  font-size: 0.85rem; /* Smaller */
+  line-height: 1.4; /* Reduced line height */
+  background: rgba(102, 126, 234, 0.03); /* More subtle background for message */
+  padding-top: 0.3rem;
+  padding-bottom: 0.3rem;
+  border-radius: 0 3px 3px 0; /* Smaller rounding */
+}
+
+.donation-message::before {
+    content: "💬 "; /* Speech bubble emoji */
+    margin-right: 0.2rem;
+}
+
+.donation-date {
+  font-size: 0.8rem; /* Smaller */
+  color: var(--text-medium-light);
+  margin-top: 0.6rem; /* Reduced margin */
+  text-align: right;
+  border-top: 1px dashed rgba(107, 114, 128, 0.2); /* Lighter dashed border for visual separation */
+  padding-top: 0.6rem; /* Reduced padding */
+}
+
+.donation-date::before {
+    content: "🗓️ "; /* Calendar emoji */
+    margin-right: 0.2rem;
+}
+
+.date-label {
+  font-weight: 700; /* Bolder */
+  color: var(--text-light);
+}
+
+/* Info/Error States */
+.no-history-message, .loading, .error-message {
+  text-align: center;
+  font-size: 1rem; /* Smaller font */
+  margin-top: 1.5rem; /* Reduced margin */
+  color: var(--text-medium-light);
+  padding: 1.2rem; /* Reduced padding */
+  border-radius: var(--border-radius-sm); /* Smaller border radius */
+  background: rgba(255, 255, 255, 0.8); /* Slightly less opaque */
+  backdrop-filter: blur(10px); /* Slightly less blur */
+  box-shadow: 0 6px 15px var(--shadow-color-light); /* Softer shadow */
+  border: 1px solid var(--border-color);
+}
+
+.no-history-message::before {
+    content: "😔 "; /* Sad face emoji */
+    margin-right: 0.5rem;
+}
+
+.loading {
+  color: var(--primary-accent);
+  font-weight: 600;
+}
+
+.loading::before {
+    content: "⏳ "; /* Hourglass emoji */
+    margin-right: 0.5rem;
+}
+
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem; /* Reduced gap */
+  margin-top: 2rem; /* Reduced margin */
+  padding: 1.8rem; /* Reduced padding */
+  background: rgba(254, 242, 242, 0.85); /* Slightly less opaque */
+  backdrop-filter: blur(10px); /* Slightly less blur */
+  border-radius: var(--border-radius-md);
+  border: 1px solid rgba(254, 202, 202, 0.7); /* Slightly less strong border */
+  box-shadow: 0 6px 15px rgba(239, 68, 68, 0.1); /* Softer shadow */
+}
+
+.error-message {
+  color: var(--error-red);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* Reduced gap */
+  font-size: 0.95rem; /* Smaller font */
+  padding: 0; /* Reset padding from general rule */
+  background: none; /* Reset background */
+  box-shadow: none; /* Reset shadow */
+  border: none; /* Reset border */
+}
+
+.error-message::before {
+  content: "⚠️"; /* More common warning emoji */
+  font-size: 1.1rem; /* Smaller icon */
+  color: var(--error-red);
+}
+
+.retry-button {
+  padding: 0.7rem 1.5rem; /* Reduced padding */
+  border: none;
+  border-radius: var(--border-radius-sm); /* Standard button radius */
+  font-size: 0.9rem; /* Smaller font */
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary-accent) 0%, var(--secondary-accent) 100%);
+  color: white;
+  box-shadow: 0 3px 10px rgba(102, 126, 234, 0.25); /* Softer shadow */
+  transition: all 0.15s cubic-bezier(0.25, 0.8, 0.25, 1); /* Faster transition */
+}
+
+.retry-button:hover {
+  transform: translateY(-1px); /* Less pronounced lift */
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35); /* Softer stronger shadow */
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+/* Animations (consistent with other components) */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .donation-history-container {
+        margin: 0.8rem auto;
+        padding: 1.2rem 0.6rem;
+        border-radius: var(--border-radius-md);
+        transform: none; /* Disable animation on mobile */
+        animation: none;
+    }
+
+    .page-title {
+        font-size: 1.8rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .page-title::before, .page-title::after {
+        font-size: 1.5rem; /* Adjust emoji size on mobile */
+    }
+
+    .donations-list {
+        gap: 0.8rem;
+    }
+
+    .donation-item {
+        padding: 1rem;
+        gap: 0.5rem;
+    }
+
+    .donor-info {
+        font-size: 0.95rem;
+    }
+
+    .donor-info::before {
+        font-size: 1.1rem; /* Adjust emoji size on mobile */
+    }
+
+    .donation-amount {
+        font-size: 1rem;
+    }
+
+    .donation-amount::after {
+        font-size: 1rem; /* Adjust emoji size on mobile */
+    }
+
+    .campaign-info {
+        font-size: 0.85rem;
+    }
+
+    .campaign-info::before {
+        font-size: 1.1rem; /* Adjust emoji size on mobile */
+    }
+
+    .donation-message {
+        font-size: 0.8rem;
+        padding-left: 0.5rem;
+    }
+
+    .donation-message::before {
+        font-size: 1rem; /* Adjust emoji size on mobile */
+    }
+
+    .donation-date {
+        font-size: 0.75rem;
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+    }
+
+    .donation-date::before {
+        font-size: 1rem; /* Adjust emoji size on mobile */
+    }
+
+    .no-history-message, .loading, .error-message {
+        font-size: 0.95rem;
+        margin-top: 1.2rem;
+        padding: 1rem;
+    }
+
+    .no-history-message::before, .loading::before {
+        font-size: 1.2rem; /* Adjust emoji size on mobile */
+    }
+
+    .error-container {
+        padding: 1.2rem;
+        gap: 0.6rem;
+        margin-top: 1.2rem;
+    }
+
+    .error-message {
+        font-size: 0.85rem;
+        gap: 0.4rem;
+    }
+
+    .error-message::before {
+        font-size: 1rem;
+    }
+
+    .retry-button {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.85rem;
+    }
+}

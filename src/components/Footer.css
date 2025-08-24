@@ -1,0 +1,24 @@
+/* src/components/Footer.css */
+
+:root {
+  --background-dark: #121212;
+  --card-background-dark: #1e1e1e; /* Using card background for footer for consistency */
+  --text-light: #e0e0e0;
+  --text-medium-light: #b3b3b3;
+  --border-color: #333333;
+}
+
+.app-footer {
+  background-color: var(--card-background-dark);
+  color: var(--text-medium-light);
+  text-align: center;
+  padding: 1.5rem; /* Increased padding for better visual space */
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-color); /* Separator line from content */
+  margin-top: 2rem; /* Add some space between main content and footer */
+}
+
+.app-footer p {
+  margin: 0; /* Remove default paragraph margin */
+  letter-spacing: 0.5px;
+}
